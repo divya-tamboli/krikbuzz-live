@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: krikbuzz-live-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm --workspace server run build
+    startCommand: npm --workspace server start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: CLIENT_ORIGIN
+        value: https://krikbuzz-live-web.onrender.com
+  - type: web
+    name: krikbuzz-live-web
+    runtime: static
+    buildCommand: npm ci && npm --workspace client run build
+    staticPublishPath: client/dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://krikbuzz-live-api.onrender.com
