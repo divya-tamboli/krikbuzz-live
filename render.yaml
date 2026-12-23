@@ -14,7 +14,7 @@ services:
       - key: MONGODB_URI
         sync: false
       - key: CLIENT_ORIGIN
-        value: https://krikbuzz-live-web.onrender.com
+        value: https://krikbuzz-live-web-43zz.onrender.com
   - type: web
     name: krikbuzz-live-web
     runtime: static
@@ -22,4 +22,4 @@ services:
     staticPublishPath: client/dist
     envVars:
       - key: VITE_API_URL
-        value: https://krikbuzz-live-0vhp.onrender.com
+        value: https://krikbuzz-live-api-fron.onrender.com
