@@ -22,4 +22,4 @@ services:
     staticPublishPath: client/dist
     envVars:
       - key: VITE_API_URL
-        value: https://krikbuzz-live-api.onrender.com
+        value: https://krikbuzz-live-0vhp.onrender.com
