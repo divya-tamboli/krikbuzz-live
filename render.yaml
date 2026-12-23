@@ -3,7 +3,7 @@ services:
     name: krikbuzz-live-api
     runtime: node
     plan: free
-    buildCommand: npm ci && npm --workspace server run build
+    buildCommand: npm ci --include=dev && npm --workspace server run build
     startCommand: npm --workspace server start
     healthCheckPath: /api/health
     envVars:
@@ -18,7 +18,7 @@ services:
   - type: web
     name: krikbuzz-live-web
     runtime: static
-    buildCommand: npm ci && npm --workspace client run build
+    buildCommand: npm ci --include=dev && npm --workspace client run build
     staticPublishPath: client/dist
     envVars:
       - key: VITE_API_URL
