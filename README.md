@@ -131,3 +131,13 @@ The root `render.yaml` defines a static client and a WebSocket-capable Node API.
 | `POST` | `/api/matches/:id/simulate` | Admin | Add one simulated delivery |
 
 `GET /api/matches/:id` provides the match score, overs, run rate, and sequence. Every live delivery includes `type: "ball"` and an increasing integer `seq`.
+
+## Latest verification — 2026-12-26
+
+- `npm test`: all 11 backend tests passed.
+- `npm run typecheck` and `npm run build`: passed for both workspaces.
+- `npm audit --omit=dev`: zero production vulnerabilities.
+- Live Render check: API health returned `{"status":"ok"}` and CORS allowed the active frontend origin.
+- Live WebSocket smoke: 50 clients received ball `#1253` within 28.4 ms; reconnect replay returned balls `[1254, 1255]` in order.
+
+The live smoke tracker records messages from the moment each WebSocket is created, then synchronizes clients before measuring a new broadcast. This keeps connection-time replay from being mistaken for a fan-out failure.
